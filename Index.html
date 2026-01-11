@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>آطٌــلُــآلَنـتٌــيــسِـ | البوابة الملكية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+        :root {
+            --dark-bg: #000814;
+            --royal-blue: #001d3d;
+            --gold-primary: #ffc300;
+            --gold-gradient: linear-gradient(135deg, #bd9354 0%, #ffdf91 50%, #b8860b 100%);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-bg);
+            color: white;
+            overflow: hidden; /* لمنع التمرير الخارجي في الهاتف */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* خلفية متحركة ذكية للهاتف */
+        .bg-animated {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, var(--royal-blue), #000);
+            z-index: -1;
+        }
+
+        .bg-animated span {
+            position: absolute;
+            display: block;
+            width: 150vw;
+            height: 150vw;
+            background: radial-gradient(circle, rgba(189, 147, 84, 0.1) 0%, transparent 60%);
+            top: -25%; left: -25%;
+            animation: move 15s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-10%, 10%) rotate(180deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .main-container {
+            width: 90%;
+            max-width: 380px;
+            background: rgba(0, 29, 61, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(189, 147, 84, 0.3);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        .brand {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-align: center;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            padding: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            color: #aaa;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: var(--gold-gradient);
+            color: #000;
+        }
+
+        .form-content { display: none; text-align: right; }
+        .form-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .field { margin-bottom: 12px; }
+        label { display: block; color: var(--gold-primary); font-size: 0.75rem; margin-bottom: 4px; padding-right: 5px; }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(189, 147, 84, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--gold-primary); }
+
+        .btn-action {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold-gradient);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: 900;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .forgot-link {
+            display: block;
+            margin-top: 15px;
+            color: #aaa;
+            font-size: 0.75rem;
+            text-decoration: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animated"><span></span></div>
+
+<div class="main-container">
+    <div class="brand">آطٌــلُــآلَنـتٌــيــسِـ</div>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login', this)">دخول</button>
+        <button class="tab-btn" onclick="switchTab('signup', this)">تسجيل</button>
+    </div>
+
+    <div id="login" class="form-content active">
+        <div class="field">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="logEmail" placeholder="example@mail.com">
+        </div>
+        <div class="field">
+            <label>كلمة السر</label>
+            <input type="password" id="logPass" placeholder="••••••••">
+        </div>
+        <button class="btn-action" onclick="login()">دخول الخزنة</button>
+        <a href="#" class="forgot-link" onclick="resetPassword()">نسيت السر؟ إرسال إيميل تأكيد</a>
+    </div>
+
+    <div id="signup" class="form-content">
+        <div class="field">
+            <label>الاسم الكامل</label>
+            <input type="text" id="regName" placeholder="الاسم الشخصي">
+        </div>
+        <div class="field">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="regEmail" placeholder="mail@atlantis.com">
+        </div>
+        <div class="field">
+            <label>رابط فيسبوك</label>
+            <input type="url" id="regFB" placeholder="facebook.com/id">
+        </div>
+        <div class="field">
+            <label>كلمة السر</label>
+            <input type="password" id="regPass" placeholder="••••••••">
+        </div>
+        <button class="btn-action" onclick="register()">إنشاء حساب 0$</button>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyDIxOZ_zEKosBgJD2Thn038BFpM25rVGcc",
+        authDomain: "tycoon-c3b89.firebaseapp.com",
+        projectId: "tycoon-c3b89",
+        storageBucket: "tycoon-c3b89.firebasestorage.app",
+        messagingSenderId: "534437445544",
+        appId: "1:534437445544:web:5f7ea5396367e6b5cca79d"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    function switchTab(id, btn) {
+        document.querySelectorAll('.form-content').forEach(f => f.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    async function register() {
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const fb = document.getElementById('regFB').value;
+        const pass = document.getElementById('regPass').value;
+
+        try {
+            const userCredential = await auth.createUserWithEmailAndPassword(email, pass);
+            await db.collection("users").doc(userCredential.user.uid).set({
+                username: name,
+                email: email,
+                facebook: fb,
+                balance: 0,
+                createdAt: new Date()
+            });
+            window.location.href = "home.html";
+        } catch (e) { alert("خطأ: " + e.message); }
+    }
+
+    async function login() {
+        const email = document.getElementById('logEmail').value;
+        const pass = document.getElementById('logPass').value;
+        try {
+            await auth.signInWithEmailAndPassword(email, pass);
+            window.location.href = "home.html";
+        } catch (e) { alert("فشل الدخول: تأكد من الإيميل والسر"); }
+    }
+
+    async function resetPassword() {
+        const email = prompt("أدخل إيميلك لإرسال رابط التغيير:");
+        if (email) {
+            try {
+                await auth.sendPasswordResetEmail(email);
+                alert("تم إرسال الرابط بنجاح!");
+            } catch (e) { alert("خطأ: " + e.message); }
+        }
+    }
+</script>
+</body>
+</html>
